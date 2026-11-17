@@ -556,3 +556,120 @@ models:
       output_price: 0.04
     references:
       - "https://openrouter.ai/mistralai/mistral-nemo"
+
+  - model: "claude-opus-5.5"
+    keys:
+      - "anthropic/claude-opus-5.5"
+      - "claude-opus-5-5"
+    openrouter_name: "anthropic/claude-opus-5.5"
+    vendor: "Anthropic"
+    context: 1000000
+    date: 2026-09-22
+    pricing:
+      input_price: 4.00
+      output_price: 20.00
+    references:
+      - "https://openrouter.ai/anthropic/claude-opus-5.5"
+
+  - model: "deepseek-v4-pro-0813"
+    keys:
+      - "deepseek/deepseek-v4-pro-0813"
+      - "deepseek-v4-pro-0813"
+    openrouter_name: "deepseek/deepseek-v4-pro-0813"
+    vendor: "DeepSeek"
+    context: 1048576
+    date: 2026-08-12
+    pricing:
+      input_price: 0.111
+      output_price: 4.44
+    references:
+      - "https://openrouter.ai/deepseek/deepseek-v4-pro-0813"
+
+  - model: "gemini-3.1-pro-preview"
+    keys:
+      - "google/gemini-3.1-pro-preview"
+      - "gemini-3.1-pro-preview"
+    openrouter_name: "google/gemini-3.1-pro-preview"
+    vendor: "Google"
+    context: 1048576
+    date: 2026-02-19
+    # Prompts over 200,000 tokens cost 4.00 in and 18.00 out; this flat
+    # price is the one for shorter prompts.
+    pricing:
+      input_price: 2.00
+      output_price: 12.00
+    references:
+      - "https://openrouter.ai/google/gemini-3.1-pro-preview"
+
+  - model: "gemini-3.8-flash"
+    keys:
+      - "google/gemini-3.8-flash"
+      - "gemini-3.8-flash"
+    openrouter_name: "google/gemini-3.8-flash"
+    vendor: "Google"
+    context: 1048576
+    date: 2026-09-02
+    pricing:
+      input_price: 0.825
+      output_price: 4.125
+    references:
+      - "https://openrouter.ai/google/gemini-3.8-flash"
+
+  - model: "gpt-6-luna"
+    keys:
+      - "openai/gpt-6-luna"
+      - "gpt-6-luna"
+    openrouter_name: "openai/gpt-6-luna"
+    vendor: "OpenAI"
+    context: 1050000
+    date: 2026-09-22
+    # Prompts over 272,000 tokens cost 0.20 in and 0.75 out.
+    pricing:
+      input_price: 0.10
+      output_price: 0.50
+    references:
+      - "https://openrouter.ai/openai/gpt-6-luna"
+
+  - model: "grok-4.7"
+    keys:
+      - "x-ai/grok-4.7"
+      - "grok-4.7"
+    openrouter_name: "x-ai/grok-4.7"
+    vendor: "XAI"
+    context: 500000
+    date: 2026-09-21
+    # Prompts over 200,000 tokens cost 4.00 in and 12.00 out.
+    pricing:
+      input_price: 2.00
+      output_price: 6.00
+    references:
+      - "https://openrouter.ai/x-ai/grok-4.7"
+
+  - model: "mistral-large-4-0"
+    keys:
+      - "mistralai/mistral-large-4-0"
+      - "mistral-large-4-0"
+    openrouter_name: "mistralai/mistral-large-4-0"
+    vendor: "Mistral AI"
+    context: 1048576
+    date: 2026-10-06
+    pricing:
+      input_price: 0.70
+      output_price: 2.10
+    references:
+      - "https://openrouter.ai/mistralai/mistral-large-4-0"
+
+  - model: "qwen3.7-plus"
+    keys:
+      - "qwen/qwen3.7-plus"
+      - "qwen3.7-plus"
+    openrouter_name: "qwen/qwen3.7-plus"
+    vendor: "Qwen"
+    context: 1000000
+    date: 2026-06-03
+    # Prompts over 256,000 tokens cost 0.96 in and 3.84 out.
+    pricing:
+      input_price: 0.32
+      output_price: 1.28
+    references:
+      - "https://openrouter.ai/qwen/qwen3.7-plus"

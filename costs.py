@@ -12,7 +12,7 @@ import yaml
 
 # process_file's branching is inherent to handling three different
 # provider usage-JSON shapes (OpenAI, Anthropic, Gemini) plus the
-# Claude Code self-reported cost path.
+# self-reported cost paths of Claude Code and OpenRouter.
 # pylint: disable=too-many-locals, too-many-branches, too-many-statements
 
 
@@ -90,6 +90,11 @@ def process_file(filename, pricing_data):
                 if not usage:
                     continue  # skip this line if usage data is missing
 
+                # OpenRouter reports what it charged for each request,
+                # whichever provider served it and at whatever price.
+                if "cost" in usage:
+                    reported_costs.append(usage["cost"])
+
                 if "repeat" in data:
                     repeats.append(data["repeat"])
 
@@ -110,6 +115,10 @@ def process_file(filename, pricing_data):
                     input_tokens.append(usage["promptTokenCount"])
                 if "candidatesTokenCount" in usage:
                     output_tokens.append(usage["candidatesTokenCount"])
+                # Gemini bills its thinking as output, but leaves it out
+                # of candidatesTokenCount.
+                if "thoughtsTokenCount" in usage:
+                    output_tokens.append(usage["thoughtsTokenCount"])
 
     except FileNotFoundError:
         print(f"Error: file not found: {filename}", file=sys.stderr)
@@ -125,7 +134,8 @@ def process_file(filename, pricing_data):
     if reported_costs:
         # Prefer a cost the provider reported over one we derive from
         # token counts, because token pricing here ignores cache reads
-        # and writes, which dominate the bill for agent runs.
+        # and writes, which dominate the bill for agent runs, as well as
+        # long-prompt tiers and the provider OpenRouter routed to.
         total_cost = sum(reported_costs)
     elif model in pricing_data:
         pricing = pricing_data[model]
