@@ -376,7 +376,7 @@ def run(identifier, args, repeat, temperature, top_p, messages):
     if top_p is not None:
         result["top_p"] = top_p
 
-    print(json.dumps(result))
+    print(json.dumps(result), flush=True)
 
 
 def make_parser():
