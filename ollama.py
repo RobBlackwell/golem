@@ -12,7 +12,15 @@ from util import fatal, http_request
 
 
 def ask_ollama(
-    model, url, messages, temperature, seed, top_p, max_tokens, response_format
+    model,
+    url,
+    messages,
+    temperature,
+    seed,
+    top_p,
+    max_tokens,
+    response_format,
+    reasoning_effort=None,
 ):
     """
     Make a request to a locally running Ollama server.
@@ -42,6 +50,14 @@ def ask_ollama(
 
     if response_format is not None:
         json_data["format"] = json.loads(response_format)
+
+    # reasoning_effort maps to Ollama's think: "none" turns thinking
+    # off, other values (low, medium, high) are passed through.
+    if reasoning_effort is not None:
+        if reasoning_effort.lower() == "none":
+            json_data["think"] = False
+        else:
+            json_data["think"] = reasoning_effort
 
     # max_tokens is num_predict in Ollama
     if max_tokens is not None:

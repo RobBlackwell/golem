@@ -312,7 +312,15 @@ def ask(
         if key is not None:
             logging.warning("Ignoring key")
         return ask_ollama(
-            model, url, messages, temperature, seed, top_p, max_tokens, response_format
+            model,
+            url,
+            messages,
+            temperature,
+            seed,
+            top_p,
+            max_tokens,
+            response_format,
+            reasoning_effort,
         )
 
     if provider in ("claude-code", "claudecode"):
@@ -524,7 +532,10 @@ def make_parser():
         "--reasoning_effort",
         type=str,
         default=None,
-        help="Constrains effort on reasoning for reasoning models, low, medium, or high.",
+        help=(
+            "Constrains effort on reasoning for reasoning models, low, medium, "
+            "or high. For Ollama, none disables thinking."
+        ),
     )
 
     parser.add_argument(
