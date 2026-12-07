@@ -131,7 +131,8 @@ def ask_gemini(
         response = response.json()
         # Thinking models put their reasoning in parts of their own,
         # marked as thoughts, which are not part of the answer.
-        parts = response["candidates"][0]["content"]["parts"]
+        # An empty answer comes back with no parts at all.
+        parts = response["candidates"][0]["content"].get("parts", [])
         answer = "".join(
             part["text"]
             for part in parts
